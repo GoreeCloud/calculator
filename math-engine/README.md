@@ -1,0 +1,3 @@
+# Math engine (initial development)
+
+Original Java 8-compatible library core; test harness requires JDK 11+. Temporary runtime choice pending Codi parity. Run `sh math-engine/test.sh` from root. Exact rational arithmetic, explicit decimal rendering, integer powers, postfix percent as divide-by-100 (200+10% = 200.1; context-sensitive commercial percentages not yet implemented), scientific literals and typed errors. No scientific functions, implicit multiplication, Android UI, or locale normalization yet. Bound input, depth, operations, digits and rational size; cancellation is cooperative at parser/operation boundaries. No third-party library or network access. Apache-2.0.
