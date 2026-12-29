@@ -29,7 +29,8 @@ public final class MathEngine {
         public String exact() { return d.equals(BigInteger.ONE) ? n.toString() : n+"/"+d; }
         public String decimal(int places, RoundingMode rounding) {
             if (places<0 || places>512 || rounding==null) throw fail(Code.LIMIT);
-            return new BigDecimal(n).divide(new BigDecimal(d),places,rounding).toPlainString();
+            try { return new BigDecimal(n).divide(new BigDecimal(d),places,rounding).toPlainString(); }
+            catch (ArithmeticException e) { throw fail(Code.DOMAIN); }
         }
         private Value add(Value b) { return new Value(n.multiply(b.d).add(b.n.multiply(d)),d.multiply(b.d)); }
         private Value negate() { return new Value(n.negate(),d); }

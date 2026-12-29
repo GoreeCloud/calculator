@@ -19,6 +19,7 @@ public final class EngineTest {
         check("0/7","0");check("(-2)^3","-8");check("2.0","2");
         eq(MathEngine.evaluate("1/3").decimal(4,RoundingMode.HALF_EVEN),"0.3333");
         eq(MathEngine.evaluate("2.5").decimal(0,RoundingMode.HALF_EVEN),"2");
+        count++; try {MathEngine.evaluate("1/3").decimal(2,RoundingMode.UNNECESSARY);throw new AssertionError("rounded unexpectedly");}catch(MathEngine.Failure e){if(e.code!=MathEngine.Code.DOMAIN)throw e;}
         rejects("1/0",MathEngine.Code.DIVISION_BY_ZERO);rejects("0^-1",MathEngine.Code.DIVISION_BY_ZERO);
         rejects("0^0",MathEngine.Code.DOMAIN);rejects("2^0.5",MathEngine.Code.DOMAIN);
         rejects("2^1025",MathEngine.Code.LIMIT);rejects("1e9999",MathEngine.Code.LIMIT);
